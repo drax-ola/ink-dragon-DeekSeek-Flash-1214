@@ -1,0 +1,1087 @@
+{
+  "project": "《墨龙》 (Mo Long) — procedural ink-wash animation",
+  "generated_at": "2026-12-15T14:35:04+08:00",
+  "target_characters": "墨龙",
+  "preview_files": {
+    "brush_sheet": "preview/font_preview.png",
+    "seal_sheet": "preview/font_preview_seal.png"
+  },
+  "font_directory": "assets/fonts",
+  "manifest_file": "assets/fonts/manifest.json",
+  "font_record_count": 11,
+  "files_in_font_directory": [
+    "JFZSKSealScript-V3.ttf",
+    "LXGWSeal-Regular.ttf",
+    "LXGWWenKai-Regular.ttf",
+    "LiuJianMaoCao-Regular.ttf",
+    "LongCang-Regular.ttf",
+    "MaShanZheng-Regular.ttf",
+    "NotoSerifSC-VariableFont_wght.ttf",
+    "ZCOOLXiaoWei-Regular.ttf",
+    "ZhiMangXing-Regular.ttf",
+    "licenses/jfzsksealscript-OFL.txt",
+    "licenses/liujianmaocao-OFL.txt",
+    "licenses/longcang-OFL.txt",
+    "licenses/lxgwseal-OFL.txt",
+    "licenses/lxgwwenkai-OFL.txt",
+    "licenses/mashanzheng-OFL.txt",
+    "licenses/notoserifsc-OFL.txt",
+    "licenses/zcoolxiaowei-OFL.txt",
+    "licenses/zhimangxing-OFL.txt",
+    "system/Kaiti.ttc",
+    "system/Xingkai.ttc"
+  ],
+  "files_in_font_directory_count": 20,
+  "ink_metrics_method": "Pillow render at 640 px/em, threshold alpha>127, 4-connected components. 'components_significant' ignores areas below max(12 px, 0.2% of ink) — useful for seeing how many ink masses must be revealed separately. 'largest_component_share' is the share of total ink in the biggest connected cluster. Larger shares mean more connected (cursive) ink. 'ink_fill_ratio' is ink pixels / ink-bbox area at 640 px/em.",
+  "verification_method": "Files downloaded with curl from the recorded URLs, checked as TrueType/OpenType by file(1), then loaded fully with fontTools and Pillow; coverage is read from the best Unicode cmap. SHA-256 of each file is recorded under verification.",
+  "fonttools_available_at_build": true,
+  "recommendations": {
+    "title_primary": {
+      "font_id": "mashanzheng",
+      "font_file": "MaShanZheng-Regular.ttf",
+      "family": "Ma Shan Zheng",
+      "verdict": "Best overall match for 苍劲有力 + practical stroke-by-stroke reveal",
+      "why": "Of the OFL brush fonts it has the boldest, most forceful ink and the clearest tapered brush exits (highest ink-fill ratio of the open brush set: 墨 0.360 / 龙 0.290), while both glyphs stay largely stroke-separable: 墨 = 6 significant ink clusters (largest 53%), 龙 = 3 (largest 47%), and only 53%/47% of the ink sits in the biggest cluster. That makes per-stroke masking/reveal feasible without hand-tracing every stroke.",
+      "caveats": "It is a 毛笔楷书 with running-script momentum, not a pure 行草, and it has little explicit 飞白. Add procedural dry-brush/ink-bleed texture in the animation for wet/dry variation. If 行草 form is non-negotiable, use Zhi Mang Xing instead and expect connected ink masses."
+    },
+    "title_cursive_alternative": {
+      "font_id": "zhimangxing",
+      "font_file": "ZhiMangXing-Regular.ttf",
+      "family": "Zhi Mang Xing",
+      "verdict": "Most 行草-like open option, but heavily connected",
+      "why": "Flowing, slanted running script with lively momentum and the best open 行书 feel. 墨 is one connected ink mass (100% in one cluster) and 龙 is 93% one cluster, so stroke-by-stroke animation needs hand-authored stroke masks/paths rather than automatic component splitting."
+    },
+    "title_other_notes": {
+      "xingkai_sc_bold": "Arguably the most forceful 行楷 brush forms (墨 100% one cluster), but it is an Apple system font and cannot go into an open-source release.",
+      "longcang": "Nicer 行书 flow than Ma Shan Zheng and semi-connected (墨 6 / 龙 2 significant clusters), but lighter ink; use if a flowing title is preferred over a forceful one.",
+      "liujianmaocao": "Thinnest/wiriest with the most visible dry-brush break-up (飞白) and 草书 stylisation; lowest ink density (墨 0.247 / 龙 0.185) and poor legibility at small sizes — accent only."
+    },
+    "seal_primary": {
+      "font_id": "jfzsk",
+      "font_file": "JFZSKSealScript-V3.ttf",
+      "family": "JFZSKSealScript",
+      "verdict": "Best open seal-script choice (actual seal script, contains 墨 and 龙)",
+      "why": "It is the only verified open (OFL-1.1) seal-script font here with both target glyphs. Its thin, narrow, curving 中山王篆 strokes are mostly separate (墨 9 significant ink clusters, largest 41%; 龙 5, largest 35%), which suits white-on-red 白文 seals and reads as carved bronze/seal script rather than a typeset serif.",
+      "caveats": "中山王篆 (Warring States bronze-inscription style), not 小篆; glyphs are narrow and strokes are thin, so at small seal sizes the heavy serif fallback may read more clearly. Traditional 龍 is not in the font (only 龙). File is named V3 while the name table says Version 2.0. OFL reserved name: JFZSKSealScript."
+    },
+    "seal_blocky_fallback": {
+      "font_id": "notoserifsc",
+      "font_file": "NotoSerifSC-VariableFont_wght.ttf",
+      "family": "Noto Serif SC",
+      "usage": "Variable wght 900 (default instance is ExtraLight 200)",
+      "verdict": "Best open blocky fallback for a bold white-on-red seal",
+      "why": "Heaviest open serif with high contrast (ink-fill 墨 0.462 / 龙 0.410), thick strokes survive small seal sizes better than the thin seal-script font. 墨 5 / 龙 2 significant clusters. It is not seal script; use it when legibility/weight matters more than authentic seal-script forms."
+    },
+    "seal_research_notes": [
+      "LXGW Seal (OFL-1.1, 霞鹜篆书) was downloaded but its current 165-character test release does not contain 墨, 龙 or 龍, so it cannot render this title.",
+      "Kaiyuan Small Seal Font (开元小篆, planned OFL-1.1) states in its README that fonts are not yet released; only data/pipeline exist.",
+      "Chongxi seal (崇羲篆體) is CC BY-ND 3.0 TW (no derivatives, not OFL); 全字庫說文解字 uses the Open Government Data License; neither was added to this OFL-packaged set.",
+      "Other good candidates are macOS-only: Songti SC Black (heavy blocky Song) and Kaiti SC Black (heavy Kai); they appear on the seal sheet for comparison but were not copied except Xingkai/Kaiti as requested."
+    ]
+  },
+  "fonts": [
+    {
+      "id": "mashanzheng",
+      "file": "MaShanZheng-Regular.ttf",
+      "preview_face_index": 0,
+      "family": "Ma Shan Zheng",
+      "internal_family_name": "Ma Shan Zheng",
+      "chinese_name": "马善政毛笔楷书",
+      "style": "Regular",
+      "script_style": "毛笔楷书 (brush regular script with running-script momentum)",
+      "source_page": "https://github.com/google/fonts/tree/main/ofl/mashanzheng",
+      "download_url": "https://github.com/google/fonts/raw/main/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+      "upstream": "Google Fonts",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/mashanzheng-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": false,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": false
+      },
+      "preview_axes": null,
+      "notes": "Boldest of the open brush fonts: forceful, tapered brush strokes with wet-ink edges. 墨/龙 stay largely stroke-separable, so per-stroke masking is practical. It is 毛笔楷书 rather than a true 行草 and has little explicit 飞白.",
+      "verification": {
+        "path": "assets/fonts/MaShanZheng-Regular.ttf",
+        "file_exists": true,
+        "bytes": 5857936,
+        "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Ma Shan Zheng",
+          "Regular"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          7,
+          192,
+          95
+        ],
+        "glyph_count": 7017,
+        "cmap_entries": 7015,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": false
+        },
+        "name_table_version": "Version 2.003",
+        "name_table_family": "Ma Shan Zheng",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 97621,
+          "ink_bbox_px": [
+            468,
+            580
+          ],
+          "ink_fill_ratio": 0.36,
+          "components": 6,
+          "components_significant": 6,
+          "largest_component_share": 0.527
+        },
+        "龙": {
+          "ink_px": 83510,
+          "ink_bbox_px": [
+            550,
+            524
+          ],
+          "ink_fill_ratio": 0.29,
+          "components": 3,
+          "components_significant": 3,
+          "largest_component_share": 0.474
+        }
+      }
+    },
+    {
+      "id": "zhimangxing",
+      "file": "ZhiMangXing-Regular.ttf",
+      "preview_face_index": 0,
+      "family": "Zhi Mang Xing",
+      "internal_family_name": "Zhi Mang Xing",
+      "chinese_name": "钟齐志莽行书",
+      "style": "Regular",
+      "script_style": "行书 (running script)",
+      "source_page": "https://github.com/google/fonts/tree/main/ofl/zhimangxing",
+      "download_url": "https://github.com/google/fonts/raw/main/ofl/zhimangxing/ZhiMangXing-Regular.ttf",
+      "upstream": "Google Fonts",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/zhimangxing-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": false,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": false
+      },
+      "preview_axes": null,
+      "notes": "Lively, slanted running script with flowing ligatures; the best open 行草-style movement. 墨 is one connected ink mass and 龙 is 93% one cluster, so stroke-by-stroke reveal needs hand-authored stroke masks/paths. Lighter than Ma Shan Zheng.",
+      "verification": {
+        "path": "assets/fonts/ZhiMangXing-Regular.ttf",
+        "file_exists": true,
+        "bytes": 4063532,
+        "sha256": "644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Zhi Mang Xing",
+          "Regular"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          9,
+          172,
+          85
+        ],
+        "glyph_count": 7017,
+        "cmap_entries": 7015,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": false
+        },
+        "name_table_version": "Version 2.001",
+        "name_table_family": "Zhi Mang Xing",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 67949,
+          "ink_bbox_px": [
+            411,
+            493
+          ],
+          "ink_fill_ratio": 0.335,
+          "components": 1,
+          "components_significant": 1,
+          "largest_component_share": 1.0
+        },
+        "龙": {
+          "ink_px": 58781,
+          "ink_bbox_px": [
+            473,
+            464
+          ],
+          "ink_fill_ratio": 0.268,
+          "components": 2,
+          "components_significant": 2,
+          "largest_component_share": 0.925
+        }
+      }
+    },
+    {
+      "id": "liujianmaocao",
+      "file": "LiuJianMaoCao-Regular.ttf",
+      "preview_face_index": 0,
+      "family": "Liu Jian Mao Cao",
+      "internal_family_name": "Liu Jian Mao Cao",
+      "chinese_name": "柳建毛草",
+      "style": "Regular",
+      "script_style": "草书 (cursive script)",
+      "source_page": "https://github.com/google/fonts/tree/main/ofl/liujianmaocao",
+      "download_url": "https://github.com/google/fonts/raw/main/ofl/liujianmaocao/LiuJianMaoCao-Regular.ttf",
+      "upstream": "Google Fonts",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/liujianmaocao-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": false,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": false
+      },
+      "preview_axes": null,
+      "notes": "Thin, wiry cursive with the most visible dry-brush break-up (飞白) and very stylised 墨; 龙 is 86% one connected cluster. Lowest ink density, weakest 苍劲; use for accents or large display, not for a legible title.",
+      "verification": {
+        "path": "assets/fonts/LiuJianMaoCao-Regular.ttf",
+        "file_exists": true,
+        "bytes": 4951804,
+        "sha256": "cab396b91a5b7c0b4005a35891180d06e6751f5ac261fe680aec65c1ae209033",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Liu Jian Mao Cao",
+          "Regular"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          5,
+          196,
+          101
+        ],
+        "glyph_count": 7018,
+        "cmap_entries": 7015,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": false
+        },
+        "name_table_version": "Version 1.003",
+        "name_table_family": "Liu Jian Mao Cao",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 58294,
+          "ink_bbox_px": [
+            371,
+            636
+          ],
+          "ink_fill_ratio": 0.247,
+          "components": 4,
+          "components_significant": 3,
+          "largest_component_share": 0.553
+        },
+        "龙": {
+          "ink_px": 67461,
+          "ink_bbox_px": [
+            619,
+            590
+          ],
+          "ink_fill_ratio": 0.185,
+          "components": 3,
+          "components_significant": 3,
+          "largest_component_share": 0.862
+        }
+      }
+    },
+    {
+      "id": "longcang",
+      "file": "LongCang-Regular.ttf",
+      "preview_face_index": 0,
+      "family": "Long Cang",
+      "internal_family_name": "Long Cang",
+      "chinese_name": "龙藏体",
+      "style": "Regular",
+      "script_style": "行书 (running script)",
+      "source_page": "https://github.com/google/fonts/tree/main/ofl/longcang",
+      "download_url": "https://github.com/google/fonts/raw/main/ofl/longcang/LongCang-Regular.ttf",
+      "upstream": "Google Fonts",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/longcang-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": false,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": false
+      },
+      "preview_axes": null,
+      "notes": "Flowing running script, semi-connected (墨 6 clusters, 龙 2), lighter than Ma Shan Zheng; a good compromise if the title must read as 行书.",
+      "verification": {
+        "path": "assets/fonts/LongCang-Regular.ttf",
+        "file_exists": true,
+        "bytes": 5162508,
+        "sha256": "e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Long Cang",
+          "Regular"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          13,
+          192,
+          101
+        ],
+        "glyph_count": 7017,
+        "cmap_entries": 7015,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": false
+        },
+        "name_table_version": "Version 2.001",
+        "name_table_family": "Long Cang",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 82156,
+          "ink_bbox_px": [
+            576,
+            574
+          ],
+          "ink_fill_ratio": 0.248,
+          "components": 6,
+          "components_significant": 6,
+          "largest_component_share": 0.614
+        },
+        "龙": {
+          "ink_px": 50505,
+          "ink_bbox_px": [
+            499,
+            424
+          ],
+          "ink_fill_ratio": 0.239,
+          "components": 2,
+          "components_significant": 2,
+          "largest_component_share": 0.597
+        }
+      }
+    },
+    {
+      "id": "lxgwwenkai",
+      "file": "LXGWWenKai-Regular.ttf",
+      "preview_face_index": 0,
+      "family": "LXGW WenKai",
+      "internal_family_name": "LXGW WenKai",
+      "chinese_name": "霞鹜文楷",
+      "style": "Regular",
+      "script_style": "楷书 (Kai, open-source)",
+      "source_page": "https://github.com/lxgw/LxgwWenKai",
+      "download_url": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf",
+      "upstream": "LXGW (GitHub), release v1.530",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/lxgwwenkai-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": true,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": true
+      },
+      "preview_axes": null,
+      "notes": "Open Kai with clean, separable strokes; a portable alternative to Kaiti SC. OFL includes Reserved Font Names (霞鹜 / LXGW) — keep the file unmodified or rename modified versions. No seal-script forms.",
+      "verification": {
+        "path": "assets/fonts/LXGWWenKai-Regular.ttf",
+        "file_exists": true,
+        "bytes": 25928940,
+        "sha256": "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "LXGW WenKai",
+          "Regular"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          12,
+          192,
+          98
+        ],
+        "glyph_count": 47336,
+        "cmap_entries": 46926,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": true
+        },
+        "name_table_version": "Version 1.530; October 18, 2026",
+        "name_table_family": "LXGW WenKai",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 119977,
+          "ink_bbox_px": [
+            570,
+            542
+          ],
+          "ink_fill_ratio": 0.388,
+          "components": 7,
+          "components_significant": 7,
+          "largest_component_share": 0.55
+        },
+        "龙": {
+          "ink_px": 82442,
+          "ink_bbox_px": [
+            567,
+            569
+          ],
+          "ink_fill_ratio": 0.256,
+          "components": 3,
+          "components_significant": 3,
+          "largest_component_share": 0.512
+        }
+      }
+    },
+    {
+      "id": "zcoolxiaowei",
+      "file": "ZCOOLXiaoWei-Regular.ttf",
+      "preview_face_index": 0,
+      "family": "ZCOOL XiaoWei",
+      "internal_family_name": "ZCOOL XiaoWei",
+      "chinese_name": "站酷小薇体",
+      "style": "Regular",
+      "script_style": "展示宋体 (display Song / serif)",
+      "source_page": "https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei",
+      "download_url": "https://github.com/google/fonts/raw/main/ofl/zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf",
+      "upstream": "Google Fonts (stationcool / ZCOOL)",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/zcoolxiaowei-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": false,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": true
+      },
+      "preview_axes": null,
+      "notes": "Thin display Song/serif, not a seal script; gives a clean modern blocky seal alternative but lighter than Noto Serif SC Black.",
+      "verification": {
+        "path": "assets/fonts/ZCOOLXiaoWei-Regular.ttf",
+        "file_exists": true,
+        "bytes": 6313808,
+        "sha256": "a42b620140f493db42f741351dfbf343c0936d58588ee8004b8b2a218d997ff1",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "?????",
+          "??"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          11,
+          196,
+          91
+        ],
+        "glyph_count": 7019,
+        "cmap_entries": 7016,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": false
+        },
+        "name_table_version": "Version 1.000",
+        "name_table_family": "站酷小薇体",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 109689,
+          "ink_bbox_px": [
+            544,
+            509
+          ],
+          "ink_fill_ratio": 0.396,
+          "components": 8,
+          "components_significant": 8,
+          "largest_component_share": 0.606
+        },
+        "龙": {
+          "ink_px": 78499,
+          "ink_bbox_px": [
+            509,
+            531
+          ],
+          "ink_fill_ratio": 0.29,
+          "components": 2,
+          "components_significant": 2,
+          "largest_component_share": 0.952
+        }
+      }
+    },
+    {
+      "id": "notoserifsc",
+      "file": "NotoSerifSC-VariableFont_wght.ttf",
+      "preview_face_index": 0,
+      "family": "Noto Serif SC",
+      "internal_family_name": "Noto Serif SC ExtraLight",
+      "chinese_name": "思源宋体",
+      "style": "Variable wght 200–900 (default ExtraLight; preview rendered at wght 900)",
+      "script_style": "宋体 (Song / serif, variable weight)",
+      "source_page": "https://github.com/google/fonts/tree/main/ofl/notoserifsc",
+      "download_url": "https://github.com/google/fonts/raw/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+      "upstream": "Google Fonts / Noto",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/notoserifsc-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": true,
+      "preview_usage": {
+        "font_preview.png": false,
+        "font_preview_seal.png": true
+      },
+      "preview_axes": [
+        900
+      ],
+      "notes": "Variable font; default instance is ExtraLight. At wght 900 it is the heaviest, most blocky open candidate for a white-on-red seal. Not seal script, and the variable file may need instancing for JS renderers that ignore variation axes.",
+      "verification": {
+        "path": "assets/fonts/NotoSerifSC-VariableFont_wght.ttf",
+        "file_exists": true,
+        "bytes": 25125512,
+        "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Noto Serif SC",
+          "ExtraLight"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          29,
+          192,
+          120
+        ],
+        "glyph_count": 31058,
+        "cmap_entries": 30928,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": true
+        },
+        "name_table_version": "Version 2.003-H1;hotconv 1.1.1;makeotfexe 2.6.0",
+        "name_table_family": "Noto Serif SC",
+        "sfnt_version": "\u0000\u0001\u0000\u0000",
+        "variable_axes": {
+          "wght": {
+            "min": 200.0,
+            "default": 200.0,
+            "max": 900.0
+          }
+        }
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 162500,
+          "ink_bbox_px": [
+            614,
+            573
+          ],
+          "ink_fill_ratio": 0.462,
+          "components": 5,
+          "components_significant": 5,
+          "largest_component_share": 0.588
+        },
+        "龙": {
+          "ink_px": 152757,
+          "ink_bbox_px": [
+            615,
+            606
+          ],
+          "ink_fill_ratio": 0.41,
+          "components": 2,
+          "components_significant": 2,
+          "largest_component_share": 0.935
+        }
+      }
+    },
+    {
+      "id": "jfzsk",
+      "file": "JFZSKSealScript-V3.ttf",
+      "preview_face_index": 0,
+      "family": "JFZSKSealScript",
+      "internal_family_name": "Jingfeng_ZSKSS",
+      "chinese_name": "敬峰中山王篆",
+      "style": "Regular (file is v3; name table still says Version 2.0)",
+      "script_style": "中山王篆 seal script (Warring States bronze-inscription style)",
+      "source_page": "https://github.com/SuperMate-Ai/JFZSKSealScript",
+      "download_url": "https://raw.githubusercontent.com/SuperMate-Ai/JFZSKSealScript/main/fonts/JFZSKSealScript_V3.ttf",
+      "upstream": "Jingfeng Liu (刘敬峰); downloaded from the SuperMate-Ai/JFZSKSealScript mirror",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/jfzsksealscript-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": false,
+      "preview_usage": {
+        "font_preview.png": false,
+        "font_preview_seal.png": true
+      },
+      "preview_axes": null,
+      "notes": "The only verified open font here that is an actual seal script and contains both 墨 and 龙 (simplified; traditional 龍 is absent). Thin, narrow, curvilinear bronze-style forms — not 小篆. 站酷/Noto seals are only fallbacks. OFL reserved name JFZSKSealScript applies.",
+      "verification": {
+        "path": "assets/fonts/JFZSKSealScript-V3.ttf",
+        "file_exists": true,
+        "bytes": 2139240,
+        "sha256": "97b8ffdc5a715838a7be659aca626bfa4710ecd35e7eccb3ae2ffb2b7de2c250",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Jingfeng_ZSKSS",
+          "Regular"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          84,
+          192,
+          177
+        ],
+        "glyph_count": 3062,
+        "cmap_entries": 3060,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": false
+        },
+        "name_table_version": "Version 2.0",
+        "name_table_family": "Jingfeng_ZSKSS",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 18243,
+          "ink_bbox_px": [
+            213,
+            543
+          ],
+          "ink_fill_ratio": 0.158,
+          "components": 9,
+          "components_significant": 9,
+          "largest_component_share": 0.414
+        },
+        "龙": {
+          "ink_px": 24878,
+          "ink_bbox_px": [
+            330,
+            610
+          ],
+          "ink_fill_ratio": 0.124,
+          "components": 5,
+          "components_significant": 5,
+          "largest_component_share": 0.349
+        }
+      },
+      "author_project": "https://github.com/jeffi369/JFZSKSealScript"
+    },
+    {
+      "id": "lxgwseal",
+      "file": "LXGWSeal-Regular.ttf",
+      "preview_face_index": 0,
+      "family": "LXGW Seal",
+      "internal_family_name": "LXGW Seal",
+      "chinese_name": "霞鹜篆书",
+      "style": "Regular (v0.001-alpha test release)",
+      "script_style": "小篆 (Small Seal script, Unicode 18.0 Seal block)",
+      "source_page": "https://github.com/lxgw/LxgwSeal",
+      "download_url": "https://github.com/lxgw/LxgwSeal/releases/download/v0.001-alpha.10.8/LXGWSeal-Regular.ttf",
+      "upstream": "LXGW (GitHub), release v0.001-alpha.10.8",
+      "license": "SIL Open Font License 1.1",
+      "license_spdx": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_file": "licenses/lxgwseal-OFL.txt",
+      "portable": true,
+      "usable_for_target_characters": false,
+      "renders_墨": false,
+      "renders_龙": false,
+      "renders_龍": false,
+      "preview_usage": {
+        "font_preview.png": false,
+        "font_preview_seal.png": false
+      },
+      "preview_axes": null,
+      "notes": "Current 165-character test release covers only selected seal-block characters and does NOT include 墨, 龙 or 龍. Kept as a future reference / candidate when its coverage grows; unusable for this title.",
+      "verification": {
+        "path": "assets/fonts/LXGWSeal-Regular.ttf",
+        "file_exists": true,
+        "bytes": 227780,
+        "sha256": "06100c9d0afd79612dc0cf7ef8ddef997cce4ec22bf7d93f7cf238ca08bac29e",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "LXGW Seal",
+          "Regular"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          11,
+          192,
+          96
+        ],
+        "glyph_count": 302,
+        "cmap_entries": 512,
+        "coverage": {
+          "墨": false,
+          "龙": false,
+          "龍": false
+        },
+        "name_table_version": "Version 0.001;October 8, 2026;FontCreator 15.0.0.3048 64-bit",
+        "name_table_family": "LXGW Seal",
+        "sfnt_version": "\u0000\u0001\u0000\u0000"
+      },
+      "ink_metrics_640px_em": null
+    },
+    {
+      "id": "xingkai",
+      "file": "system/Xingkai.ttc",
+      "preview_face_index": 0,
+      "family": "Xingkai SC",
+      "internal_family_name": "Xingkai SC",
+      "chinese_name": "行楷-简",
+      "style": "Bold (TTC also contains Xingkai TC Bold and SC/TC Light)",
+      "script_style": "行楷 (running-regular script)",
+      "source_page": "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/13b8ce423f920875b28b551f9406bf1014e0a656.asset/AssetData/Xingkai.ttc",
+      "download_url": null,
+      "upstream": "macOS on-demand system font asset (Apple)",
+      "license": "Apple proprietary macOS system font — NOT open-source and NOT redistributable",
+      "license_spdx": "LicenseRef-Apple",
+      "license_url": null,
+      "license_file": null,
+      "portable": false,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": true,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": false
+      },
+      "preview_axes": null,
+      "notes": "Very strong, connected 行楷 brush forms, but Apple-proprietary. Included because the task asked for the macOS system fonts; exclude it from any open-source release.",
+      "verification": {
+        "path": "assets/fonts/system/Xingkai.ttc",
+        "file_exists": true,
+        "bytes": 88760528,
+        "sha256": "c98c343f2ce468b8db651c20ed287015b913e8e4189bfd54911eaa3270ff7e20",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Xingkai SC",
+          "Bold"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          29,
+          192,
+          116
+        ],
+        "glyph_count": 46546,
+        "cmap_entries": 30956,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": true
+        },
+        "name_table_version": "17.0d1e3",
+        "name_table_family": "Xingkai SC",
+        "sfnt_version": "\u0000\u0001\u0000\u0000",
+        "ttc_faces": [
+          {
+            "index": 0,
+            "family": "Xingkai SC",
+            "style": "Bold",
+            "full_name": "Xingkai SC Bold"
+          },
+          {
+            "index": 1,
+            "family": "Xingkai TC",
+            "style": "Bold",
+            "full_name": "Xingkai TC Bold"
+          },
+          {
+            "index": 2,
+            "family": "Xingkai SC",
+            "style": "Light",
+            "full_name": "Xingkai SC Light"
+          },
+          {
+            "index": 3,
+            "family": "Xingkai TC",
+            "style": "Light",
+            "full_name": "Xingkai TC Light"
+          }
+        ]
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 91348,
+          "ink_bbox_px": [
+            435,
+            562
+          ],
+          "ink_fill_ratio": 0.374,
+          "components": 1,
+          "components_significant": 1,
+          "largest_component_share": 1.0
+        },
+        "龙": {
+          "ink_px": 88301,
+          "ink_bbox_px": [
+            472,
+            535
+          ],
+          "ink_fill_ratio": 0.35,
+          "components": 2,
+          "components_significant": 2,
+          "largest_component_share": 0.947
+        }
+      },
+      "local_source_path": "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/13b8ce423f920875b28b551f9406bf1014e0a656.asset/AssetData/Xingkai.ttc"
+    },
+    {
+      "id": "kaiti",
+      "file": "system/Kaiti.ttc",
+      "preview_face_index": 5,
+      "family": "Kaiti SC",
+      "internal_family_name": "Kaiti SC",
+      "chinese_name": "楷体-简",
+      "style": "Black (TTC also contains SC/TC Regular, Bold and STKaiti)",
+      "script_style": "楷书 (regular script)",
+      "source_page": "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/88d6cc32a907955efa1d014207889413890573be.asset/AssetData/Kaiti.ttc",
+      "download_url": null,
+      "upstream": "macOS on-demand system font asset (Apple)",
+      "license": "Apple proprietary macOS system font — NOT open-source and NOT redistributable",
+      "license_spdx": "LicenseRef-Apple",
+      "license_url": null,
+      "license_file": null,
+      "portable": false,
+      "usable_for_target_characters": true,
+      "renders_墨": true,
+      "renders_龙": true,
+      "renders_龍": true,
+      "preview_usage": {
+        "font_preview.png": true,
+        "font_preview_seal.png": true
+      },
+      "preview_axes": null,
+      "notes": "Heavy Kai with very calligraphic sweeping strokes; Apple-proprietary. Exclude from open-source releases; LXGW WenKai is the portable Kai substitute.",
+      "verification": {
+        "path": "assets/fonts/system/Kaiti.ttc",
+        "file_exists": true,
+        "bytes": 106248876,
+        "sha256": "cfd20ab9514ad926699811cdfc92963478adc65b370965657b56dd1338686570",
+        "pil_load": true,
+        "fonttools_load": true,
+        "pil_fontname": [
+          "Kaiti SC",
+          "Black"
+        ],
+        "pil_bbox_墨龙": [
+          0,
+          29,
+          192,
+          112
+        ],
+        "glyph_count": 46592,
+        "cmap_entries": 30956,
+        "coverage": {
+          "墨": true,
+          "龙": true,
+          "龍": true
+        },
+        "name_table_version": "17.0d1e2",
+        "name_table_family": "Kaiti SC",
+        "sfnt_version": "\u0000\u0001\u0000\u0000",
+        "ttc_faces": [
+          {
+            "index": 0,
+            "family": "Kaiti SC",
+            "style": "Regular",
+            "full_name": "Kaiti SC Regular"
+          },
+          {
+            "index": 1,
+            "family": "STKaiti",
+            "style": "Regular",
+            "full_name": "STKaiti"
+          },
+          {
+            "index": 2,
+            "family": "Kaiti TC",
+            "style": "Regular",
+            "full_name": "Kaiti TC Regular"
+          },
+          {
+            "index": 3,
+            "family": "Kaiti SC",
+            "style": "Bold",
+            "full_name": "Kaiti SC Bold"
+          },
+          {
+            "index": 4,
+            "family": "Kaiti TC",
+            "style": "Bold",
+            "full_name": "Kaiti TC Bold"
+          },
+          {
+            "index": 5,
+            "family": "Kaiti SC",
+            "style": "Black",
+            "full_name": "Kaiti SC Black"
+          },
+          {
+            "index": 6,
+            "family": "Kaiti TC",
+            "style": "Black",
+            "full_name": "Kaiti TC Black"
+          }
+        ]
+      },
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 108967,
+          "ink_bbox_px": [
+            505,
+            533
+          ],
+          "ink_fill_ratio": 0.405,
+          "components": 8,
+          "components_significant": 8,
+          "largest_component_share": 0.52
+        },
+        "龙": {
+          "ink_px": 102253,
+          "ink_bbox_px": [
+            593,
+            543
+          ],
+          "ink_fill_ratio": 0.318,
+          "components": 2,
+          "components_significant": 2,
+          "largest_component_share": 0.937
+        }
+      },
+      "local_source_path": "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/88d6cc32a907955efa1d014207889413890573be.asset/AssetData/Kaiti.ttc"
+    }
+  ],
+  "preview_only_system_fonts": [
+    {
+      "id": "songti",
+      "system_path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "preview_face_index": 0,
+      "family": "Songti SC",
+      "chinese_name": "宋体-简",
+      "style": "Black",
+      "license": "Apple proprietary macOS system font — NOT open-source and NOT redistributable",
+      "license_spdx": "LicenseRef-Apple",
+      "copied_into_assets": false,
+      "preview_usage": {
+        "font_preview_seal.png": true
+      },
+      "notes": "Rendered on the seal sheet as a heavy blocky serif reference; not copied into assets.",
+      "ink_metrics_640px_em": {
+        "method": "Pillow 640 px/em mask, alpha>127, 4-connected; see manifest method note",
+        "墨": {
+          "ink_px": 152993,
+          "ink_bbox_px": [
+            609,
+            565
+          ],
+          "ink_fill_ratio": 0.445,
+          "components": 4,
+          "components_significant": 4,
+          "largest_component_share": 0.695
+        },
+        "龙": {
+          "ink_px": 131983,
+          "ink_bbox_px": [
+            599,
+            598
+          ],
+          "ink_fill_ratio": 0.368,
+          "components": 2,
+          "components_significant": 2,
+          "largest_component_share": 0.938
+        }
+      }
+    }
+  ],
+  "system_font_note": "Xingkai.ttc and Kaiti.ttc are Apple-proprietary macOS system font assets copied only because the task requested them; they are NOT open-source or redistributable and must be excluded from any public/open-source release. Songti SC Black and Hiragino Sans GB are used only at raster time for previews and were not copied.",
+  "license_files": [
+    "licenses/jfzsksealscript-OFL.txt",
+    "licenses/liujianmaocao-OFL.txt",
+    "licenses/longcang-OFL.txt",
+    "licenses/lxgwseal-OFL.txt",
+    "licenses/lxgwwenkai-OFL.txt",
+    "licenses/mashanzheng-OFL.txt",
+    "licenses/notoserifsc-OFL.txt",
+    "licenses/zcoolxiaowei-OFL.txt",
+    "licenses/zhimangxing-OFL.txt"
+  ]
+}

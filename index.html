@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>墨龙 — procedural ink film</title>
+<style>
+  html, body { margin:0; padding:0; background:#0a0908; overflow:hidden; }
+  canvas { display:block; }
+  #gl { position:fixed; left:0; top:0; z-index:1; }
+  #fg { position:fixed; left:0; top:0; z-index:2; opacity:0; pointer-events:none; }
+  #hint { position:fixed; z-index:5; left:12px; top:10px; color:#885; font:12px monospace; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="fg"></canvas>
+<div id="hint"></div>
+<script src="node_modules/mp4-muxer/build/mp4-muxer.js"></script>
+<script src="src/shaders.js"></script>
+<script src="src/landscape.js"></script>
+<script src="src/dragon.js"></script>
+<script src="src/timeline.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

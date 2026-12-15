@@ -1,0 +1,25 @@
+# --- local dependencies / toolchains (reinstallable) ---
+node_modules/
+.npm-cache/
+audio/.venv-audio/
+audio/__pycache__/
+__pycache__/
+*.pyc
+tools/bin/
+
+# --- local scratch / OS files ---
+.DS_Store
+test_codec.js
+test_codec2.js
+frames/
+*.raw
+preview/
+
+# --- proprietary system fonts (NOT redistributable) ---
+assets/fonts/system/
+
+# --- local-only render intermediates / duplicate drafts ---
+out/test*.mp4
+out/draft_720*.mp4
+out/preview_720_with_audio.mp4
+out/final_video_4k.mp4

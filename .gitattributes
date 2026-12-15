@@ -1,0 +1,2 @@
+# 4K masters and videos exceed GitHub's 100 MB blob limit; store video in Git LFS.
+*.mp4 filter=lfs diff=lfs merge=lfs -text
