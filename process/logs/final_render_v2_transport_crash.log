@@ -1,0 +1,63 @@
+PAGE: [ML] landscape plates painted in 112 ms
+PAGE: [ML] landscape plates uploaded far:4752x2506, farMid:4752x2506, near:4752x2506, front:4752x2506
+PAGE: Failed to load resource: the server responded with a status of 404 (Not Found)
+PAGE: [ML] fonts loaded Ma Shan Zheng, Zhi Mang Xing, JFZSKSealScript
+PAGE: [ML] ready 3840 2160
+PAGE: [ML] export begin {"width":3840,"height":2160,"total":1200,"fps":60,"bitrate":80000000,"codec":"avc1.640033","latency":"realtime"}
+frame 30/1200 (2.5%) chunks=30 bytes=2.0MB elapsed=2.6s speed=11.76fps err=[]
+frame 60/1200 (5.0%) chunks=60 bytes=2.5MB elapsed=3.1s speed=19.25fps err=[]
+frame 90/1200 (7.5%) chunks=90 bytes=3.7MB elapsed=3.9s speed=22.96fps err=[]
+frame 120/1200 (10.0%) chunks=120 bytes=8.1MB elapsed=4.8s speed=25.15fps err=[]
+frame 150/1200 (12.5%) chunks=150 bytes=12.9MB elapsed=5.8s speed=25.81fps err=[]
+frame 180/1200 (15.0%) chunks=180 bytes=17.7MB elapsed=7.3s speed=24.68fps err=[]
+frame 210/1200 (17.5%) chunks=210 bytes=21.8MB elapsed=8.7s speed=24.06fps err=[]
+frame 240/1200 (20.0%) chunks=240 bytes=25.2MB elapsed=9.8s speed=24.53fps err=[]
+frame 270/1200 (22.5%) chunks=270 bytes=28.5MB elapsed=10.8s speed=24.89fps err=[]
+frame 300/1200 (25.0%) chunks=300 bytes=32.4MB elapsed=12.7s speed=23.71fps err=[]
+frame 330/1200 (27.5%) chunks=330 bytes=37.1MB elapsed=14.0s speed=23.63fps err=[]
+frame 360/1200 (30.0%) chunks=360 bytes=41.8MB elapsed=15.2s speed=23.65fps err=[]
+frame 390/1200 (32.5%) chunks=390 bytes=46.0MB elapsed=17.8s speed=21.97fps err=[]
+frame 420/1200 (35.0%) chunks=420 bytes=49.6MB elapsed=19.0s speed=22.16fps err=[]
+frame 450/1200 (37.5%) chunks=450 bytes=53.3MB elapsed=20.2s speed=22.31fps err=[]
+frame 480/1200 (40.0%) chunks=480 bytes=57.4MB elapsed=22.5s speed=21.31fps err=[]
+frame 510/1200 (42.5%) chunks=510 bytes=58.4MB elapsed=24.4s speed=20.93fps err=[]
+frame 540/1200 (45.0%) chunks=540 bytes=61.7MB elapsed=26.2s speed=20.63fps err=[]
+frame 570/1200 (47.5%) chunks=570 bytes=66.8MB elapsed=28.2s speed=20.24fps err=[]
+frame 600/1200 (50.0%) chunks=600 bytes=71.6MB elapsed=29.9s speed=20.05fps err=[]
+frame 630/1200 (52.5%) chunks=630 bytes=76.6MB elapsed=31.3s speed=20.14fps err=[]
+frame 660/1200 (55.0%) chunks=660 bytes=81.5MB elapsed=32.7s speed=20.19fps err=[]
+frame 690/1200 (57.5%) chunks=690 bytes=86.4MB elapsed=34.3s speed=20.13fps err=[]
+frame 720/1200 (60.0%) chunks=720 bytes=91.0MB elapsed=36.1s speed=19.97fps err=[]
+frame 750/1200 (62.5%) chunks=750 bytes=96.0MB elapsed=37.4s speed=20.06fps err=[]
+frame 780/1200 (65.0%) chunks=780 bytes=99.1MB elapsed=38.5s speed=20.24fps err=[]
+frame 810/1200 (67.5%) chunks=810 bytes=104.2MB elapsed=39.7s speed=20.38fps err=[]
+frame 840/1200 (70.0%) chunks=840 bytes=106.4MB elapsed=40.9s speed=20.56fps err=[]
+frame 870/1200 (72.5%) chunks=870 bytes=109.7MB elapsed=42.1s speed=20.67fps err=[]
+frame 900/1200 (75.0%) chunks=900 bytes=114.2MB elapsed=43.3s speed=20.79fps err=[]
+frame 930/1200 (77.5%) chunks=930 bytes=118.9MB elapsed=44.5s speed=20.92fps err=[]
+frame 960/1200 (80.0%) chunks=960 bytes=122.9MB elapsed=45.6s speed=21.03fps err=[]
+frame 990/1200 (82.5%) chunks=990 bytes=125.2MB elapsed=46.9s speed=21.12fps err=[]
+frame 1020/1200 (85.0%) chunks=1020 bytes=125.9MB elapsed=48.1s speed=21.21fps err=[]
+frame 1050/1200 (87.5%) chunks=1050 bytes=128.8MB elapsed=49.6s speed=21.19fps err=[]
+frame 1080/1200 (90.0%) chunks=1080 bytes=132.5MB elapsed=50.8s speed=21.25fps err=[]
+frame 1110/1200 (92.5%) chunks=1110 bytes=134.6MB elapsed=52.4s speed=21.17fps err=[]
+frame 1140/1200 (95.0%) chunks=1140 bytes=134.8MB elapsed=53.6s speed=21.25fps err=[]
+frame 1170/1200 (97.5%) chunks=1170 bytes=134.9MB elapsed=54.8s speed=21.34fps err=[]
+frame 1200/1200 (100.0%) chunks=1200 bytes=135.1MB elapsed=56.1s speed=21.40fps err=[]
+node:buffer:972
+    return utf8Slice(this, 0, this.length);
+           ^
+
+Error: Cannot create a string longer than 0x1fffffe8 characters
+    at Buffer.toString (node:buffer:972:12)
+    at PipeTransport2._dispatch (/Users/ola/code/molong/node_modules/playwright-core/lib/coreBundle.js:41986:61)
+    at Socket.<anonymous> (/Users/ola/code/molong/node_modules/playwright-core/lib/coreBundle.js:41952:46)
+    at Socket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:575:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:526:3)
+    at Readable.push (node:internal/streams/readable:406:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+  code: 'ERR_STRING_TOO_LONG'
+}
+
+Node.js v26.8.1

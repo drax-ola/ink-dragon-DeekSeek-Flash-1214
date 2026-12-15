@@ -1,0 +1,53 @@
+《墨龙》最终成片 QA 摘要
+========================
+文件: out/墨龙_4K60fps.mp4
+大小: 135,914,425 bytes
+容器时长: 20.000000 s
+总码率: 54.37 Mbps
+
+视频:
+  codec: h264, High@L5.2, yuv420p, avc1
+  resolution: 3840x2160, 16:9
+  frame rate: 60/1 (avg 60/1)
+  frames: 1200
+  duration: 20.000000 s
+  video bit_rate: 54.04 Mbps
+  keyframes: 8 (每 150 帧 / 2.5 s)
+  color: bt709 / bt709 / iec61966-2-1, range tv
+
+音频:
+  codec: AAC-LC, 48000 Hz, stereo, 939 frames
+  duration: 20.000000 s
+  bit_rate: ~314 kbps
+  EBU R128 integrated: -16.0 LUFS
+  LRA: 10.4 LU
+  true peak: -1.2 dBFS
+  audio/WAV alignment: correlation 0.999946, lag 0 samples (0 ms), 960000 samples both
+
+定格:
+  frames at 18.5 s vs 19.98 s (4K PNG): mean abs diff 0.00429/255, max channel diff 8 (H.264 noise)
+  low-res frame diff 18.5-20.0 s: max 0.01, mean 0.00
+
+逐帧差分区段检查 (160x90 gray):
+  act1: max 1.51 / mean 0.64
+  act2: max 6.35 / mean 3.67
+  act3: max 5.01 / mean 0.72
+  3->4 boundary: max 11.25 / mean 4.19
+  whiteout boundary 7.9-8.15 s: max 6.32 / mean 1.33 (fixed)
+  6->7 dodge: max 45.89 / mean 27.28 (intentional whip move)
+  7->8 ink wipe: max 37.01 / mean 10.35 (transition)
+  final freeze: max 0.01 / mean 0.00
+
+渲染:
+  4K 1200 frames, ~72.3 s (16.6 fps avg), chunks=1200, keys=8, errors=[]
+  encoder: WebCodecs hardware H.264 (requested avc1.640033, output High@L5.2), 80 Mbps target VBR
+  720p drafts: ~70 fps
+
+解码测试:
+  ffmpeg -v error -i out/墨龙_4K60fps.mp4 -f null - : exit 0 (no errors)
+
+校验值:
+  1d154b5f10bab4302d7e208b7bd1a0862b0c411f6d8f7da14c9e7b060221e40f  out/墨龙_4K60fps.mp4
+  a191202cc57c4fb78307a3c45086e4aedeba98546297dab3ac8cdb001643c63b  out/墨龙_4K60fps_poster.jpg
+  6ad1338219bcf9df52ab7ec736774ae0b6378800f996f5cc11bcc34de5b4e160  out/墨龙_720p_preview.mp4
+  36c5332d22dbbe60cd8aa9a3269178ebe3eb2cce9d6dbf1c91374b0083be15ed  audio/molong_soundtrack.wav

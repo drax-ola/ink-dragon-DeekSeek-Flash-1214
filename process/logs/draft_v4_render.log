@@ -1,0 +1,28 @@
+PAGE: [ML] landscape plates painted in 144 ms
+PAGE: [ML] landscape plates uploaded far:4752x2506, farMid:4752x2506, near:4752x2506, front:4752x2506
+PAGE: Failed to load resource: the server responded with a status of 404 (Not Found)
+PAGE: [ML] fonts loaded Ma Shan Zheng, Zhi Mang Xing, JFZSKSealScript
+PAGE: [ML] ready 1280 720
+PAGE: [ML] export begin {"width":1280,"height":720,"total":1200,"fps":60,"bitrate":20000000,"codec":"avc1.640033","latency":"realtime"}
+frame 60/1200 (5.0%) chunks=60 bytes=0.4MB elapsed=2.9s speed=20.53fps err=[]
+frame 120/1200 (10.0%) chunks=120 bytes=1.8MB elapsed=3.3s speed=36.90fps err=[]
+frame 180/1200 (15.0%) chunks=180 bytes=4.2MB elapsed=3.8s speed=46.84fps err=[]
+frame 240/1200 (20.0%) chunks=240 bytes=5.5MB elapsed=4.4s speed=54.50fps err=[]
+frame 300/1200 (25.0%) chunks=300 bytes=6.8MB elapsed=5.5s speed=54.34fps err=[]
+frame 360/1200 (30.0%) chunks=360 bytes=9.2MB elapsed=6.1s speed=59.12fps err=[]
+frame 420/1200 (35.0%) chunks=420 bytes=11.2MB elapsed=8.5s speed=49.64fps err=[]
+frame 480/1200 (40.0%) chunks=480 bytes=13.0MB elapsed=10.0s speed=47.90fps err=[]
+frame 540/1200 (45.0%) chunks=540 bytes=14.0MB elapsed=11.0s speed=49.00fps err=[]
+frame 600/1200 (50.0%) chunks=600 bytes=16.5MB elapsed=12.2s speed=49.35fps err=[]
+frame 660/1200 (55.0%) chunks=660 bytes=19.0MB elapsed=13.0s speed=50.61fps err=[]
+frame 720/1200 (60.0%) chunks=720 bytes=21.3MB elapsed=13.9s speed=51.96fps err=[]
+frame 780/1200 (65.0%) chunks=780 bytes=23.3MB elapsed=14.3s speed=54.53fps err=[]
+frame 840/1200 (70.0%) chunks=840 bytes=25.0MB elapsed=14.7s speed=57.13fps err=[]
+frame 900/1200 (75.0%) chunks=900 bytes=26.5MB elapsed=15.3s speed=58.76fps err=[]
+frame 960/1200 (80.0%) chunks=960 bytes=28.3MB elapsed=15.8s speed=60.75fps err=[]
+frame 1020/1200 (85.0%) chunks=1020 bytes=28.8MB elapsed=16.2s speed=63.14fps err=[]
+frame 1080/1200 (90.0%) chunks=1080 bytes=29.8MB elapsed=16.8s speed=64.35fps err=[]
+frame 1140/1200 (95.0%) chunks=1140 bytes=30.1MB elapsed=17.2s speed=66.12fps err=[]
+frame 1200/1200 (100.0%) chunks=1200 bytes=30.1MB elapsed=17.6s speed=68.21fps err=[]
+PAGE: [ML] export done {"bytes":30119981,"save":"saved:/Users/ola/code/molong/out/draft_720_v4.mp4","chunks":1200,"keys":8,"errors":[]}
+FINISH {"bytes":30119981,"save":"saved:/Users/ola/code/molong/out/draft_720_v4.mp4","chunks":1200,"keys":8,"errors":[]}
