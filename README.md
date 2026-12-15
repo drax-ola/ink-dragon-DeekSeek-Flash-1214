@@ -6,6 +6,8 @@
 
 《墨龙》是一部完全由代码生成的水墨风格短片：宣纸、群山、流雾、朱砂红日、墨滴、波涛、巨龙、仙鹤、龙鳞、书法、印章与原创配乐全部通过数学函数、Shader、Canvas 2D 与程序化音频合成实现，**未使用任何 AI 图片生成、AI 视频生成或现成音视频素材**。
 
+![《墨龙》结尾定格海报](out/墨龙_4K60fps_poster.jpg)
+
 ## 成片
 
 > **GitHub LFS 提示**：`*.mp4` 存放在 Git LFS，克隆后如未自动拉取请先 `git lfs install && git lfs pull`。工作区本地还保留一份根目录快捷副本（不纳入仓库）：`/Users/ola/code/墨龙_4K60fps.mp4`。
@@ -20,7 +22,15 @@
 | [audio/analysis.md](audio/analysis.md) | 配乐响度、频谱、逐段动态与音画同步点分析 |
 | [audio/soundtrack_spec.png](audio/soundtrack_spec.png) | 配乐波形 + 频谱 + 响度曲线 |
 | [audio/make_audio.py](audio/make_audio.py) | 配乐生成脚本（numpy/scipy 程序化合成） |
-| [out/final_video_4k.mp4](out/final_video_4k.mp4) | 无音轨 4K 纯视频流中间产物（仅本地保留，`.gitignore` 排除，可由 README 命令重建） |
+| `out/final_video_4k.mp4` | 无音轨 4K 纯视频流中间产物（仅本地保留，`.gitignore` 排除，可由 README 命令重建；不在 GitHub 仓库中） |
+
+> 制作过程一瞥：下面是过程文档与中间产物的入口，包含失败的尝试和定位过程。
+>
+> | 龙造型迭代 | 墨环迭代 |
+> |---|---|
+> | ![龙造型迭代](process/development/dragon_iterations.jpg) | ![墨环迭代](process/development/ring_iterations.jpg) |
+>
+> 更多关键帧、联系表、草稿和日志见 [process/README.md](process/README.md)；完整复盘见 [docs/制作过程与思路.md](docs/制作过程与思路.md) 与 [docs/验证记录.md](docs/验证记录.md)。
 
 ## 分镜与实现
 
